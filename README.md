@@ -1,54 +1,18 @@
-# React + TypeScript + Vite
+# React concepts explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A TypeScript and Vite learning exercise. Choose a topic to display its explanation and code example.
 
-Currently, two official plugins are available:
+## Read the interaction
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[App.tsx](src/App.tsx) composes the header, concept cards and examples. In [Examples.tsx](src/components/Examples.tsx), the selected topic is typed as a key of [EXAMPLES](src/data.ts). With no selection the component displays a prompt. Clicking a tab changes local state and selects the matching content.
 
-## Expanding the ESLint configuration
+Compare [Tabs](src/components/Tabs.tsx) and [TabButton](src/components/TabButton.tsx) to see how the container and the individual buttons share responsibilities.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Local commands
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+- `npm ci` installs the locked dependencies.
+- `npm run dev` starts Vite.
+- `npm run lint` runs ESLint.
+- `npm run build` runs the TypeScript build and then bundles the application.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+Other branches contain separate learning exercises.
